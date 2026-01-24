@@ -1,4 +1,4 @@
-import StockOptionCalculator from '@/components/StockOptionCalculator';
+import StockOptionCalculator from "@/components/StockOptionCalculator";
 
 export default function StockOptionPage() {
   return <StockOptionCalculator />;

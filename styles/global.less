@@ -1,0 +1,39 @@
+// 全局样式
+@import './variables.less';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: @font-family;
+  font-size: @font-size-base;
+  color: @text-color;
+  background-color: @bg-color;
+}
+
+input:focus {
+  outline: none;
+  border-color: #764ba2;
+  box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+}
+
+input:focus::-webkit-input-placeholder {
+  color: #999;
+}
+
+input:focus::-moz-placeholder {
+  color: #999;
+}
+
+input:focus:-ms-input-placeholder {
+  color: #999;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+}
