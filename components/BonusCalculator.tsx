@@ -18,7 +18,6 @@ import {
 } from "antd";
 import { GiftOutlined, MoneyCollectOutlined } from "@ant-design/icons";
 import { BonusResult } from "@/lib/bonusCalculator";
-import styles from "./BonusCalculator.module.less";
 
 const { Title, Text } = Typography;
 const { Panel } = Collapse;
@@ -58,9 +57,9 @@ export default function BonusCalculator() {
   const formatMoney = (num: number) => "¥" + num.toFixed(2);
 
   return (
-    <div className={styles.container}>
-      <div className={styles.wrapper}>
-        <Card className={styles.navCard}>
+    <div className="container">
+      <div className="wrapper">
+        <Card className="navCard">
           <Menu mode="horizontal" selectedKeys={["/bonus"]} style={{ border: "none" }}>
             <Menu.Item key="/">
               <a href="/">工资个税</a>
@@ -77,12 +76,12 @@ export default function BonusCalculator() {
           </Menu>
         </Card>
 
-        <div className={styles.titleSection}>
+        <div className="titleSection">
           <Title level={2}>年终奖个人所得税计算器</Title>
           <Text type="secondary">单独计税 | 智能计算</Text>
         </div>
 
-        <Card className={styles.formCard}>
+        <Card className="formCard">
           <Form form={form} layout="vertical" onFinish={handleSubmit}>
             <Form.Item
               label="年终奖金额(元)"
@@ -120,7 +119,7 @@ export default function BonusCalculator() {
 
         {result && (
           <Card>
-            <Card className={styles.resultCard}>
+            <Card className="resultCard">
               <Statistic
                 title="税后年终奖"
                 value={result.netBonus}
@@ -129,7 +128,7 @@ export default function BonusCalculator() {
               />
             </Card>
 
-            <Row gutter={16} className={styles.resultSection}>
+            <Row gutter={16} className="resultSection">
               <Col span={8}>
                 <Statistic
                   title="年终奖金额"
@@ -171,7 +170,7 @@ export default function BonusCalculator() {
               </Descriptions.Item>
             </Descriptions>
 
-            <Divider orientation="left" className={styles.taxInfo}>
+            <Divider orientation="left" className="taxInfo">
               计算方式
             </Divider>
             <Collapse ghost>
@@ -200,7 +199,7 @@ export default function BonusCalculator() {
             </Collapse>
 
             <Divider />
-            <div className={styles.navLinks}>
+            <div className="navLinks">
               <Space size="large">
                 <a href="/">← 返回工资计算器</a>
                 <a href="/stock-option">股票期权计算器 →</a>
@@ -211,5 +210,47 @@ export default function BonusCalculator() {
         )}
       </div>
     </div>
+
+    <style jsx>{`
+      .container {
+        min-height: 100vh;
+        background: #f0f2f5;
+        padding: 20px;
+      }
+
+      .wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .navCard {
+        margin-bottom: 20px;
+      }
+
+      .titleSection {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .formCard {
+        margin-bottom: 20px;
+      }
+
+      .resultCard {
+        margin-bottom: 24px;
+      }
+
+      .resultSection {
+        margin-bottom: 24px;
+      }
+
+      .taxInfo {
+        margin-top: 24px;
+      }
+
+      .navLinks {
+        text-align: center;
+      }
+    `}</style>
   );
 }

@@ -17,7 +17,6 @@ import {
 } from "antd";
 import { DollarOutlined, MoneyCollectOutlined } from "@ant-design/icons";
 import { TaxResult } from "@/lib/types";
-import styles from "./TaxCalculator.module.less";
 
 const { Title, Text } = Typography;
 
@@ -64,10 +63,10 @@ export default function TaxCalculator() {
   const formatMoney = (num: number) => "¥" + num.toFixed(2);
 
   return (
-    <div className={styles.container}>
-      <div className={styles.wrapper}>
+    <div className="container">
+      <div className="wrapper">
         {/* 导航菜单 */}
-        <Card className={styles.navCard}>
+        <Card className="navCard">
           <Menu mode="horizontal" selectedKeys={["/"]} style={{ border: "none" }}>
             <Menu.Item key="/">
               <a href="/">工资个税</a>
@@ -85,13 +84,13 @@ export default function TaxCalculator() {
         </Card>
 
         {/* 标题 */}
-        <div className={styles.titleSection}>
+        <div className="titleSection">
           <Title level={2}>北京个人所得税计算器</Title>
           <Text type="secondary">2025年度 | 智能计算 | 实时解析</Text>
         </div>
 
         {/* 输入表单 */}
-        <Card className={styles.formCard}>
+        <Card className="formCard">
           <Form form={form} layout="vertical" onFinish={handleSubmit}>
             <Row gutter={16}>
               <Col span={8}>
@@ -179,7 +178,7 @@ export default function TaxCalculator() {
               </Col>
             </Row>
 
-            <Row gutter={16} className={styles.resultSection}>
+            <Row gutter={16} className="resultSection">
               <Col span={6}>
                 <Statistic
                   title="年工资"
@@ -230,7 +229,7 @@ export default function TaxCalculator() {
               </Descriptions.Item>
             </Descriptions>
 
-            <Divider orientation="left" className={styles.calculationInfo}>
+            <Divider orientation="left" className="calculationInfo">
               计算方式
             </Divider>
             <div style={{ background: "#fafafa", padding: "16px", borderRadius: "8px" }}>
@@ -249,7 +248,7 @@ export default function TaxCalculator() {
             </div>
 
             <Divider />
-            <div className={styles.navLinks}>
+            <div className="navLinks">
               <Space size="large">
                 <a href="/bonus">年终奖计算器 →</a>
                 <a href="/stock-option">股票期权计算器 →</a>
@@ -260,5 +259,47 @@ export default function TaxCalculator() {
         )}
       </div>
     </div>
+
+    <style jsx>{`
+      .container {
+        min-height: 100vh;
+        background: #f0f2f5;
+        padding: 20px;
+      }
+
+      .wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .navCard {
+        margin-bottom: 20px;
+      }
+
+      .titleSection {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .formCard {
+        margin-bottom: 20px;
+      }
+
+      .resultCard {
+        margin-bottom: 24px;
+      }
+
+      .resultSection {
+        margin-bottom: 24px;
+      }
+
+      .calculationInfo {
+        margin-top: 24px;
+      }
+
+      .navLinks {
+        text-align: center;
+      }
+    `}</style>
   );
 }

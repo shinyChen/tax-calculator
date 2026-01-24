@@ -18,7 +18,6 @@ import {
 } from "antd";
 import { RiseOutlined, MoneyCollectOutlined } from "@ant-design/icons";
 import { StockOptionResult } from "@/lib/stockOptionCalculator";
-import styles from "./StockOptionCalculator.module.less";
 
 const { Title, Text } = Typography;
 const { Panel } = Collapse;
@@ -64,9 +63,9 @@ export default function StockOptionCalculator() {
   const formatMoney = (num: number) => "¥" + num.toFixed(2);
 
   return (
-    <div className={styles.container}>
-      <div className={styles.wrapper}>
-        <Card className={styles.navCard}>
+    <div className="container">
+      <div className="wrapper">
+        <Card className="navCard">
           <Menu mode="horizontal" selectedKeys={["/stock-option"]} style={{ border: "none" }}>
             <Menu.Item key="/">
               <a href="/">工资个税</a>
@@ -83,12 +82,12 @@ export default function StockOptionCalculator() {
           </Menu>
         </Card>
 
-        <div className={styles.titleSection}>
+        <div className="titleSection">
           <Title level={2}>股票期权个人所得税计算器</Title>
           <Text type="secondary">单独计税 | 智能计算</Text>
         </div>
 
-        <Card className={styles.formCard}>
+        <Card className="formCard">
           <Form form={form} layout="vertical" onFinish={handleSubmit}>
             <Row gutter={16}>
               <Col span={8}>
@@ -149,7 +148,7 @@ export default function StockOptionCalculator() {
 
         {result && (
           <Card>
-            <Card className={styles.resultCard}>
+            <Card className="resultCard">
               <Statistic
                 title="税后收入"
                 value={result.netIncome}
@@ -158,7 +157,7 @@ export default function StockOptionCalculator() {
               />
             </Card>
 
-            <Row gutter={16} className={styles.resultSection}>
+            <Row gutter={16} className="resultSection">
               <Col span={8}>
                 <Statistic
                   title="股票期权所得"
@@ -209,7 +208,7 @@ export default function StockOptionCalculator() {
               </Descriptions.Item>
             </Descriptions>
 
-            <Divider orientation="left" className={styles.optionInfo}>
+            <Divider orientation="left" className="optionInfo">
               计算方式
             </Divider>
             <Collapse ghost>
@@ -244,7 +243,7 @@ export default function StockOptionCalculator() {
             </Collapse>
 
             <Divider />
-            <div className={styles.navLinks}>
+            <div className="navLinks">
               <Space size="large">
                 <a href="/">← 返回工资计算器</a>
                 <a href="/bonus">年终奖计算器</a>
@@ -255,5 +254,47 @@ export default function StockOptionCalculator() {
         )}
       </div>
     </div>
+
+    <style jsx>{`
+      .container {
+        min-height: 100vh;
+        background: #f0f2f5;
+        padding: 20px;
+      }
+
+      .wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .navCard {
+        margin-bottom: 20px;
+      }
+
+      .titleSection {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .formCard {
+        margin-bottom: 20px;
+      }
+
+      .resultCard {
+        margin-bottom: 24px;
+      }
+
+      .resultSection {
+        margin-bottom: 24px;
+      }
+
+      .optionInfo {
+        margin-top: 24px;
+      }
+
+      .navLinks {
+        text-align: center;
+      }
+    `}</style>
   );
 }
