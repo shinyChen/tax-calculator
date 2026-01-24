@@ -1,6 +1,5 @@
 {
-  "/api/offer-calculate/route": "app/api/offer-calculate/route.js",
   "/page": "app/page.js",
-  "/offer-compare/page": "app/offer-compare/page.js",
+  "/bonus/page": "app/bonus/page.js",
   "/stock-option/page": "app/stock-option/page.js"
 }

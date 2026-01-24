@@ -132,7 +132,7 @@ export function useOfferCalculator() {
         })
       );
     } catch (err) {
-      console.error(err);
+      // 静默处理错误，错误已通过状态传递给UI
     }
   };
 

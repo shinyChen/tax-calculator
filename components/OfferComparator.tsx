@@ -7,13 +7,43 @@ import { OfferCard } from "./offer-comparator/OfferCard";
 
 const { Title, Text } = Typography;
 
+// 样式对象放在组件外部
+const containerStyle: React.CSSProperties = {
+  minHeight: '100vh',
+  background: '#f0f2f5',
+  padding: '20px',
+};
+
+const wrapperStyle: React.CSSProperties = {
+  maxWidth: '1600px',
+  margin: '0 auto',
+};
+
+const navCardStyle: React.CSSProperties = {
+  marginBottom: '20px',
+};
+
+const titleSectionStyle: React.CSSProperties = {
+  textAlign: 'center',
+  marginBottom: '30px',
+};
+
+const actionSectionStyle: React.CSSProperties = {
+  textAlign: 'center',
+  marginBottom: '20px',
+};
+
+const footerLinkStyle: React.CSSProperties = {
+  textAlign: 'center',
+};
+
 export default function OfferComparator() {
   const { offers, handleOfferChange, handleCalculate, handleCalculateAll } = useOfferCalculator();
 
   return (
-    <div className="container">
-      <div className="wrapper">
-        <Card className="navCard">
+    <div style={containerStyle}>
+      <div style={wrapperStyle}>
+        <Card style={navCardStyle}>
           <Menu mode="horizontal" selectedKeys={["/offer-compare"]} style={{ border: "none" }}>
             <Menu.Item key="/">
               <a href="/">工资个税</a>
@@ -30,12 +60,12 @@ export default function OfferComparator() {
           </Menu>
         </Card>
 
-        <div className="titleSection">
+        <div style={titleSectionStyle}>
           <Title level={2}>Job Offer 比较器</Title>
           <Text type="secondary">比较整体年包 | 智能计算 | 实时解析</Text>
         </div>
 
-        <div className="actionSection">
+        <div style={actionSectionStyle}>
           <Button
             type="primary"
             size="large"
@@ -71,55 +101,10 @@ export default function OfferComparator() {
         </Row>
 
         <Divider />
-        <div className="footerLink">
+        <div style={footerLinkStyle}>
           <a href="/">← 返回工资计算器</a>
         </div>
       </div>
     </div>
-
-    <style jsx>{`
-      .container {
-        min-height: 100vh;
-        background: #f0f2f5;
-        padding: 20px;
-      }
-
-      .wrapper {
-        max-width: 1600px;
-        margin: 0 auto;
-      }
-
-      .navCard {
-        margin-bottom: 20px;
-      }
-
-      .titleSection {
-        text-align: center;
-        margin-bottom: 30px;
-      }
-
-      .actionSection {
-        text-align: center;
-        margin-bottom: 20px;
-      }
-
-      .offerCard {
-        margin-bottom: 20px;
-      }
-
-      .totalPackageCard {
-        background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
-      }
-
-      .calculationDetails {
-        background: #fafafa;
-        padding: 12px;
-        border-radius: 4px;
-      }
-
-      .footerLink {
-        text-align: center;
-      }
-    `}</style>
   );
 }

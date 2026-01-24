@@ -20,6 +20,43 @@ import { TaxResult } from "@/lib/types";
 
 const { Title, Text } = Typography;
 
+// 将样式对象放在组件外部，避免每次渲染时重新创建
+const containerStyle: React.CSSProperties = {
+  minHeight: '100vh',
+  background: '#f0f2f5',
+  padding: '20px',
+};
+
+const wrapperStyle: React.CSSProperties = {
+  maxWidth: '1200px',
+  margin: '0 auto',
+};
+
+const navCardStyle: React.CSSProperties = {
+  marginBottom: '20px',
+};
+
+const titleSectionStyle: React.CSSProperties = {
+  textAlign: 'center',
+  marginBottom: '30px',
+};
+
+const formCardStyle: React.CSSProperties = {
+  marginBottom: '20px',
+};
+
+const resultSectionStyle: React.CSSProperties = {
+  marginBottom: '24px',
+};
+
+const calculationInfoStyle: React.CSSProperties = {
+  marginTop: '24px',
+};
+
+const navLinksStyle: React.CSSProperties = {
+  textAlign: 'center',
+};
+
 export default function TaxCalculator() {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
@@ -63,10 +100,10 @@ export default function TaxCalculator() {
   const formatMoney = (num: number) => "¥" + num.toFixed(2);
 
   return (
-    <div className="container">
-      <div className="wrapper">
+    <div style={containerStyle}>
+      <div style={wrapperStyle}>
         {/* 导航菜单 */}
-        <Card className="navCard">
+        <Card style={navCardStyle}>
           <Menu mode="horizontal" selectedKeys={["/"]} style={{ border: "none" }}>
             <Menu.Item key="/">
               <a href="/">工资个税</a>
@@ -84,13 +121,13 @@ export default function TaxCalculator() {
         </Card>
 
         {/* 标题 */}
-        <div className="titleSection">
+        <div style={titleSectionStyle}>
           <Title level={2}>北京个人所得税计算器</Title>
           <Text type="secondary">2025年度 | 智能计算 | 实时解析</Text>
         </div>
 
         {/* 输入表单 */}
-        <Card className="formCard">
+        <Card style={formCardStyle}>
           <Form form={form} layout="vertical" onFinish={handleSubmit}>
             <Row gutter={16}>
               <Col span={8}>
@@ -178,7 +215,7 @@ export default function TaxCalculator() {
               </Col>
             </Row>
 
-            <Row gutter={16} className="resultSection">
+            <Row gutter={16} style={resultSectionStyle}>
               <Col span={6}>
                 <Statistic
                   title="年工资"
@@ -229,7 +266,7 @@ export default function TaxCalculator() {
               </Descriptions.Item>
             </Descriptions>
 
-            <Divider orientation="left" className="calculationInfo">
+            <Divider orientation="left" style={calculationInfoStyle}>
               计算方式
             </Divider>
             <div style={{ background: "#fafafa", padding: "16px", borderRadius: "8px" }}>
@@ -248,7 +285,7 @@ export default function TaxCalculator() {
             </div>
 
             <Divider />
-            <div className="navLinks">
+            <div style={navLinksStyle}>
               <Space size="large">
                 <a href="/bonus">年终奖计算器 →</a>
                 <a href="/stock-option">股票期权计算器 →</a>
@@ -259,47 +296,5 @@ export default function TaxCalculator() {
         )}
       </div>
     </div>
-
-    <style jsx>{`
-      .container {
-        min-height: 100vh;
-        background: #f0f2f5;
-        padding: 20px;
-      }
-
-      .wrapper {
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-
-      .navCard {
-        margin-bottom: 20px;
-      }
-
-      .titleSection {
-        text-align: center;
-        margin-bottom: 30px;
-      }
-
-      .formCard {
-        margin-bottom: 20px;
-      }
-
-      .resultCard {
-        margin-bottom: 24px;
-      }
-
-      .resultSection {
-        margin-bottom: 24px;
-      }
-
-      .calculationInfo {
-        margin-top: 24px;
-      }
-
-      .navLinks {
-        text-align: center;
-      }
-    `}</style>
   );
 }
